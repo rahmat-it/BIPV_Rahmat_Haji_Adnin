@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart PV Integration — Rahmat Haji Adnin | 248160001</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:Inter,Arial,sans-serif;background:#0b1220;color:#0f172a}
+a{color:inherit}
+.top{background:linear-gradient(120deg,#064e3b,#0f766e 55%,#f59e0b);color:#fff;padding:20px 26px 16px;position:sticky;top:0;z-index:10;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+.top small{letter-spacing:.18em;text-transform:uppercase;opacity:.85;font-weight:700;font-size:11px}
+.top h1{margin:6px 0 4px;font-size:26px;line-height:1.15} .top p{margin:0;opacity:.92;font-size:13.5px}
+.pill{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700;margin-top:10px}
+.dot{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.25);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.4)}100%{box-shadow:0 0 0 10px rgba(34,197,94,0)}}
+.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:16px;padding:18px 22px}
+.card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.card h2{margin:0 0 12px;font-size:16px;color:#064e3b;display:flex;justify-content:space-between;align-items:center}
+.muted{color:#64748b;font-size:13px;line-height:1.6}
+.avatar{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#0f766e,#f59e0b);display:grid;place-items:center;color:#fff;font-weight:800;font-size:22px}
+.profile{display:flex;gap:14px;align-items:center}
+.profile b{font-size:18px} .profile span{font-size:13px;color:#475569}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px} .tag{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.tag.o{background:#fffbeb;border-color:#fde68a;color:#92400e}
+.layout{display:grid;grid-template-columns:320px 1fr 300px;gap:16px;padding:0 22px 22px}
+label{font-size:12px;font-weight:700;color:#334155;display:flex;justify-content:space-between;margin-top:13px}
+label span{color:#0f766e} input[type=range]{width:100%;accent-color:#0f766e} select{width:100%;padding:9px;border-radius:10px;border:1px solid #cbd5e1;font-weight:600}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;font-size:12px;font-weight:700}
+.btn{width:100%;border:0;border-radius:12px;padding:12px;font-weight:800;cursor:pointer;margin-top:10px;font-size:13px}
+.btn-primary{background:linear-gradient(90deg,#059669,#0f766e);color:#fff} .btn-amber{background:linear-gradient(90deg,#f59e0b,#f97316);color:#fff} .btn-ghost{background:#f1f5f9;color:#334155}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{border-radius:16px;padding:14px;color:#fff;position:relative;overflow:hidden;min-height:96px}
+.kpi small{opacity:.85;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700} .kpi b{font-size:24px;display:block;margin-top:6px} .kpi p{margin:4px 0 0;font-size:12px;opacity:.9}
+.kpi:nth-child(1){background:linear-gradient(135deg,#f59e0b,#f97316)} .kpi:nth-child(2){background:linear-gradient(135deg,#0ea5e9,#2563eb)} .kpi:nth-child(3){background:linear-gradient(135deg,#059669,#064e3b)} .kpi:nth-child(4){background:linear-gradient(135deg,#7c3aed,#4c1d95)} .kpi:nth-child(5){background:linear-gradient(135deg,#059669,#10b981)} .kpi:nth-child(6){background:linear-gradient(135deg,#0f766e,#14b8a6)} .kpi:nth-child(7){background:linear-gradient(135deg,#db2777,#9d174d)} .kpi:nth-child(8){background:linear-gradient(135deg,#334155,#0f172a)}
+.kpi::after{content:"";position:absolute;right:-18px;top:-18px;width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.18)}
+.flow{display:grid;grid-template-columns:1fr 44px 1fr;gap:10px;align-items:center;text-align:center;margin-top:12px}
+.node{border-radius:16px;padding:14px;border:2px solid #e2e8f0;background:#f8fafc} .node b{display:block} .node span{font-size:12px;color:#475569}
+.node.ems{background:linear-gradient(135deg,#fff7ed,#fef3c7);border-color:#f59e0b} .node.pv{background:#fffbeb;border-color:#fde68a} .node.bat{background:#ecfdf5;border-color:#6ee7b7}
+canvas{width:100%;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0}
+table{width:100%;border-collapse:collapse;font-size:12px} th{background:#064e3b;color:#fff;padding:8px} td{padding:7px;border-bottom:1px solid #e2e8f0;text-align:center} tr:nth-child(even) td{background:#f8fafc}
+.badge{padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;color:#fff} .g{background:#16a34a} .a{background:#f59e0b} .r{background:#dc2626} .b{background:#2563eb} .gray{background:#94a3b8}
+.alarm{border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:13px;background:#fffbeb;border-left:5px solid #f59e0b}
+.meter{height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden} .meter i{display:block;height:100%;background:linear-gradient(90deg,#059669,#f59e0b);border-radius:999px}
+.stat{display:flex;justify-content:space-between;font-size:13px;padding:8px 0;border-bottom:1px dashed #e2e8f0}
+footer{color:#94a3b8;text-align:center;padding:14px 22px 26px;font-size:12px}
+@media(max-width:1100px){.layout{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+<div class="top">
+<small>ICP • International Course Program • BIPV Project</small>
+<h1>Smart PV Integration — Advanced EMS &amp; IoT Monitoring</h1>
+<p>BIPV 5 kWp + BESS 10 kWh • Building-Integrated Photovoltaics • Energy Management System</p>
+<div class="pill"><span class="dot"></span> LIVE SIMULATION &nbsp;•&nbsp; MQTT ONLINE &nbsp;•&nbsp; <span id="clock">12:00</span></div>
+</div>
+
+<div class="hero">
+<div class="card"><div class="profile"><div class="avatar">RA</div><div><b>Rahmat Haji Adnin</b><br><span>NPM: 248160001 • Informatics Engineering</span><br><span>ICP - International Course Program • Individual Project</span></div><div style="margin-left:auto;text-align:right"><b style="font-size:22px;color:#059669" id="heroPv">0 kW</b><br><span style="font-size:12px;color:#64748b">PV Power Now</span></div></div>
+<div class="tags"><span class="tag">🌞 BIPV 5 kWp</span><span class="tag">🔋 BESS 10 kWh</span><span class="tag o">⚡ EMS + IoT</span><span class="tag">📡 MQTT</span><span class="tag o">🏫 ICP Project</span></div>
+<p class="muted" style="margin-top:12px">This dashboard simulates a real smart building: solar panels on the building facade/roof, a battery that stores surplus energy, and an EMS that decides — every hour — whether energy should go to the load, the battery, or the grid.</p></div>
+<div class="card"><h2>System Status <span class="badge g" id="statusText">SURPLUS</span></h2><p id="flowText" style="font-weight:700">PV → Load + Charging Battery</p><div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700"><span>SOC</span><span id="socLabel">55%</span></div><div class="meter"><i id="socBar" style="width:55%"></i></div><p class="muted" style="margin-top:10px">Safe range: <b style="color:#dc2626">20%</b> — <b style="color:#059669">90%</b> • Battery is protected automatically when SOC is too low or too high.</p></div>
+</div>
+
+<div class="layout">
+<aside><div class="card"><h2>🎛️ Simulation Control</h2>
+<label>Simulation Hour <span id="hourLabel">12:00</span></label><input type="range" id="hour" min="0" max="23" value="12">
+<label>Solar Irradiance <span id="irrVal">800 W/m²</span></label><input type="range" id="irr" min="0" max="1000" value="800">
+<label>Building Load <span id="loadVal">2.5 kW</span></label><input type="range" id="load" min="0" max="10" step="0.1" value="2.5">
+<label>Battery SOC <span id="socVal">55%</span></label><input type="range" id="soc" min="0" max="100" value="55">
+<label>Panel Temperature <span id="tempVal">38°C</span></label><input type="range" id="temp" min="25" max="65" value="38">
+<label>Electricity Price <span id="priceVal">Rp 1,444</span></label><input type="range" id="price" min="500" max="3000" step="10" value="1444">
+<label>Battery Capacity</label><select id="cap"><option>5 kWh</option><option selected>10 kWh</option><option>15 kWh</option></select>
+<label>Weather</label><select id="weather"><option value="1">☀️ Sunny</option><option value="0.6">⛅ Cloudy</option><option value="0.35">☁️ Overcast</option><option value="0.15">🌧️ Rainy</option></select>
+<label>EMS Mode</label><select id="mode"><option>Auto</option><option>Eco (Save)</option><option>Charge Priority</option><option>Peak Shaving</option><option>Backup Mode</option></select>
+<div class="checks"><label><input type="checkbox" id="prio" checked> Priority Load</label><label><input type="checkbox" id="nonprio" checked> Non-Priority</label><label><input type="checkbox" id="gridOn" checked> Grid Connected</label><label><input type="checkbox" id="alarmOn" checked> Alarms ON</label></div>
+<button class="btn btn-primary" id="playBtn">▶ Play Real-time • 1 sec = 1 hour</button>
+<button class="btn btn-amber" id="sim24Btn">⚡ Run 24-Hour Simulation</button>
+<button class="btn btn-ghost" id="csvBtn">⬇ Export Log to CSV</button>
+<button class="btn btn-ghost" id="resetBtn">↺ Reset</button>
+</div>
+<div class="card" style="margin-top:16px"><h2>📡 IoT Architecture</h2><p class="muted">Sensor → <b>ESP32</b> → <b>MQTT Broker</b> → <b>Cloud</b> → <b>Dashboard</b> → <b>Actuator</b></p><div class="stat"><span>MQTT Status</span><b style="color:#16a34a">● ONLINE</b></div><div class="stat"><span>Latency</span><b id="latency">42 ms</b></div><div class="stat"><span>Data Sent</span><b>1,248 packets</b></div><div class="stat"><span>Last Update</span><b>Just now</b></div></div>
+</aside>
+
+<main>
+<div class="kpis">
+<div class="kpi"><small>☀️ PV Power</small><b id="kPv">0 kW</b><p>From BIPV panels</p></div>
+<div class="kpi"><small>🏠 Building Load</small><b id="kLoad">0 kW</b><p>Current demand</p></div>
+<div class="kpi"><small>🔋 Battery SOC</small><b id="kSoc">0%</b><p>Safe: 20% – 90%</p></div>
+<div class="kpi"><small>⚡ Grid</small><b id="kGrid">0 kW</b><p>Import / Export</p></div>
+<div class="kpi"><small>💰 Saving Today</small><b id="kSave">Rp 0</b><p>vs. grid only</p></div>
+<div class="kpi"><small>🌱 CO₂ Avoided</small><b id="kCo2">0 kg</b><p>Clean energy</p></div>
+<div class="kpi"><small>♻️ Self-Consumption</small><b id="kSelf">0%</b><p>PV used on-site</p></div>
+<div class="kpi"><small>⚙️ Efficiency</small><b id="kEff">0%</b><p>Temp-adjusted</p></div>
+</div>
+
+<div class="card" style="margin-top:16px"><h2>⚡ Live Energy Flow <span class="badge b" id="modeLabel">AUTO</span></h2>
+<div class="flow"><div class="node pv"><b>☀️ BIPV Panel</b><span id="fPv">0 kW</span></div><div>➡️</div><div class="node ems"><b>🧠 EMS Brain</b><span id="fEms">Auto Mode</span></div></div>
+<div class="flow"><div class="node"><b>💡 Priority Load</b><span id="fPrio">0 kW</span></div><div class="node bat"><b>🔋 Battery</b><span id="fBat">0 kW</span><br><span id="fSoc">SOC 0%</span></div><div class="node"><b>🏠 Non-Priority</b><span id="fNon">0 kW</span></div></div>
+<div class="node" style="margin-top:10px"><b>⚡ Grid</b> <span id="fGrid">0 kW</span></div></div>
+
+<div class="card" style="margin-top:16px"><h2>📈 24-Hour Chart — PV vs Load vs Grid</h2><canvas id="chart1" width="820" height="220"></canvas><h2 style="margin-top:14px">🔋 Battery SOC — 24 Hours</h2><canvas id="chart2" width="820" height="140"></canvas><p class="muted" style="text-align:center">🟢 PV &nbsp; 🟠 Load &nbsp; 🔵 Grid &nbsp; | &nbsp; SOC should stay between 20% and 90%</p></div>
+
+<div class="card" style="margin-top:16px"><h2>🧠 EMS Control Logic — 8 Conditions</h2><table><tr><th>Condition</th><th>EMS Action</th><th>Status</th></tr><tr><td>PV &gt; Load, SOC &lt; 90%</td><td>Surplus → Charge Battery</td><td id="c1">-</td></tr><tr><td>PV &gt; Load, SOC ≥ 90%</td><td>Battery Full → Export to Grid</td><td id="c2">-</td></tr><tr><td>PV ≈ Load</td><td>PV Directly to Load</td><td id="c3">-</td></tr><tr><td>PV &lt; Load, SOC &gt; 20%</td><td>Deficit → Discharge Battery</td><td id="c4">-</td></tr><tr><td>PV &lt; Load, SOC ≤ 20%</td><td>Grid + Limit Non-Priority</td><td id="c5">-</td></tr><tr><td>Peak Load</td><td>Peak Shaving: Limit Grid to 2 kW</td><td id="c6">-</td></tr><tr><td>Backup Mode</td><td>Keep SOC Minimum 50%</td><td id="c7">-</td></tr><tr><td>Grid Outage</td><td>Priority Load from PV + Battery</td><td id="c8">-</td></tr></table></div>
+
+<div class="card" style="margin-top:16px"><h2>📋 24-Hour Log Table</h2><div style="overflow:auto"><table><thead><tr><th>Hour</th><th>Irradiance</th><th>PV</th><th>Load</th><th>Battery</th><th>Grid</th><th>SOC</th><th>Status</th><th>Cost (Rp)</th></tr></thead><tbody id="logBody"></tbody></table></div></div>
+</main>
+
+<aside>
+<div class="card"><h2>🔔 Alarms</h2><div id="alarms"></div></div>
+<div class="card" style="margin-top:16px"><h2>💰 Economic Analysis</h2><p class="muted" id="analysis"></p><div class="stat"><span>Without EMS</span><b id="withoutEms"></b></div><div class="stat"><span>With EMS</span><b id="withEms" style="color:#059669"></b></div></div>
+<div class="card" style="margin-top:16px"><h2>🔋 Battery Health</h2><div style="display:flex;justify-content:space-between"><b style="font-size:26px;color:#059669" id="health">98.2%</b><span class="badge g">HEALTHY</span></div><div class="meter" style="margin-top:10px"><i style="width:98%"></i></div><div class="stat"><span>Cycles</span><b id="cycles">214</b></div><div class="stat"><span>Remaining Life</span><b>9.4 years</b></div><div class="stat"><span>Battery Temp</span><b id="btemp">31°C</b></div></div>
+<div class="card" style="margin-top:16px"><h2>🎯 How to Demo</h2><p class="muted">1. Change weather to <b>Rainy</b> → PV drops<br>2. Change mode to <b>Peak Shaving</b> → Grid limited to 2 kW<br>3. Change mode to <b>Backup</b> → SOC protected at 50%<br>4. Press <b>Play</b> → Watch the whole day run by itself</p></div>
+</aside>
+</div>
+<footer>Individual Project by <b style="color:#fff">Rahmat Haji Adnin (248160001)</b> — Informatics Engineering • ICP - International Course Program • BIPV Project<br>Educational simulation — values are calculated from a simplified model, not field data.</footer>
+<script>
+let playing=false,timer=null,logData=[]; const $=id=>document.getElementById(id);
+function bell(h){return (h<6||h>18)?0:Math.sin((h-6)/12*Math.PI);}
+function loadP(h){if(h>=7&&h<=9)return 3.2; if(h>=10&&h<=15)return 4.2; if(h>=18&&h<=22)return 3.8; if(h<=5)return 1.2; return 2.2;}
+function calc(h,socIn){
+ let irr=bell(h)*1000*parseFloat($('weather').value); let tf=1-0.004*(parseFloat($('temp').value)-25); let pv=(irr/1000)*5*0.85*Math.max(.5,tf)*parseFloat($('weather').value);
+ if(h===parseInt($('hour').value)){irr=parseFloat($('irr').value); pv=(irr/1000)*5*0.85*Math.max(.5,tf)*parseFloat($('weather').value);}
+ let load=loadP(h); if(h===parseInt($('hour').value)) load=parseFloat($('load').value);
+ let mode=$('mode').value; if(mode==='Eco (Save)') load*=.7; if(!$('nonprio').checked) load*=.6; if(!$('prio').checked) load*=.4;
+ let cap=parseFloat($('cap').value),soc=socIn,charge=0,dis=0,imp=0,exp=0,status='',flow='';
+ if(pv>load){let s=pv-load; if(soc<90){charge=Math.min(s,3); soc+=charge/cap*100*.92; exp=Math.max(0,s-charge); status='Surplus'; flow='PV → Load + Charging Battery';} else {exp=s; status='Battery Full'; flow='PV → Load + Export to Grid';}}
+ else if(Math.abs(pv-load)<.2){status='Balanced'; flow='PV → Load';}
+ else {let d=load-pv; if(mode==='Backup Mode'&&soc<50){imp=d; status='Backup - Protecting SOC'; flow='PV + Grid → Load (Battery Protected)';} else if(soc>20){dis=Math.min(d,3); soc-=dis/cap*100/.92; imp=Math.max(0,d-dis); status='Deficit'; flow='PV + Battery → Load';} else {imp=d; status='Battery Empty'; flow='PV + Grid → Load';}}
+ if(mode==='Peak Shaving'&&imp>2){let need=imp-2,ex=Math.min(need,3); dis+=ex; soc-=ex/cap*100/.92; imp=2; status='Peak Shaving'; flow='PV + Battery → Load (Grid Limited to 2 kW)';}
+ if(!$('gridOn').checked&&imp>0){imp=0; status='Grid Outage'; flow='PV + Battery → Priority Load Only';}
+ soc=Math.max(0,Math.min(100,soc)); let price=parseFloat($('price').value); return {h,irr,pv,load,charge,dis,imp,exp,soc,status,flow,cost:imp*price-exp*800};
+}
+function chart(cv,series,colors,maxV){let c=cv.getContext('2d'); c.clearRect(0,0,cv.width,cv.height); c.strokeStyle='#e2e8f0'; for(let y=0;y<=4;y++){c.beginPath();c.moveTo(0,y*cv.height/4);c.lineTo(cv.width,y*cv.height/4);c.stroke();} series.forEach((d,si)=>{c.strokeStyle=colors[si];c.lineWidth=2.5;c.beginPath();d.forEach((v,i)=>{let x=i/(d.length-1)*cv.width,y=cv.height-(v/maxV)*cv.height;i?c.lineTo(x,y):c.moveTo(x,y);});c.stroke();});}
+function update(){
+ let h=parseInt($('hour').value); $('hourLabel').innerText=String(h).padStart(2,'0')+':00'; $('clock').innerText=String(h).padStart(2,'0')+':00';
+ $('irrVal').innerText=$('irr').value+' W/m²'; $('loadVal').innerText=$('load').value+' kW'; $('socVal').innerText=$('soc').value+'%'; $('tempVal').innerText=$('temp').value+'°C'; $('priceVal').innerText='Rp '+Number($('price').value).toLocaleString('en-US');
+ let r=calc(h,parseFloat($('soc').value));
+ $('kPv').innerText=r.pv.toFixed(2)+' kW'; $('heroPv').innerText=r.pv.toFixed(2)+' kW'; $('kLoad').innerText=r.load.toFixed(2)+' kW'; $('kSoc').innerText=r.soc.toFixed(1)+'%'; $('socLabel').innerText=r.soc.toFixed(1)+'%'; $('socBar').style.width=r.soc+'%';
+ let net=r.imp-r.exp; $('kGrid').innerText=(net>=0?'Import ':'Export ')+Math.abs(net).toFixed(2)+' kW'; $('kSave').innerText='Rp '+(Math.max(0,r.exp*800+r.dis*parseFloat($('price').value))).toFixed(0); $('kCo2').innerText=(r.pv*.85).toFixed(2)+' kg'; $('kSelf').innerText=(r.load>0?Math.min(100,r.pv/r.load*100):0).toFixed(0)+'%'; $('kEff').innerText=(85-Math.max(0,parseFloat($('temp').value)-25)*.4).toFixed(1)+'%';
+ $('statusText').innerText=r.status.toUpperCase(); $('flowText').innerText=r.flow; $('modeLabel').innerText=$('mode').value.toUpperCase();
+ $('fPv').innerText=r.pv.toFixed(2)+' kW'; $('fEms').innerText=$('mode').value; $('fPrio').innerText=(r.load*.6).toFixed(2)+' kW'; $('fBat').innerText=(r.charge>0?'+'+r.charge.toFixed(2):'-'+r.dis.toFixed(2))+' kW'; $('fSoc').innerText='SOC '+r.soc.toFixed(1)+'%'; $('fNon').innerText=(r.load*.4).toFixed(2)+' kW'; $('fGrid').innerText=(net>=0?'Import ':'Export ')+Math.abs(net).toFixed(2)+' kW'; $('btemp').innerText=(28+parseFloat($('temp').value)*.1).toFixed(0)+'°C';
+ let conds=[r.pv>r.load&&r.soc<90,r.pv>r.load&&r.soc>=90,Math.abs(r.pv-r.load)<.2,r.pv<r.load&&r.soc>20,r.pv<r.load&&r.soc<=20,$('mode').value==='Peak Shaving',$('mode').value==='Backup Mode',!$('gridOn').checked];
+ conds.forEach((c,i)=>{$('c'+(i+1)).innerHTML=c?'<span class="badge g">ACTIVE</span>':'<span class="badge gray">Inactive</span>';});
+ let al=[]; if($('alarmOn').checked){if(r.soc<=20)al.push('⚠️ CRITICAL: Battery SOC low ('+r.soc.toFixed(1)+'%) — Switched to Grid'); if(parseFloat($('temp').value)>60)al.push('🔥 CRITICAL: Panel temperature too high'); if(!$('gridOn').checked)al.push('🔌 WARNING: Grid outage — Priority load only'); if(r.soc>=90)al.push('ℹ️ INFO: Battery full — Surplus exported to Grid'); if(r.pv<.5&&h>=10&&h<=14)al.push('☁️ WARNING: PV output low during daytime'); if(!al.length)al.push('✅ No alarm — System operating normally');}
+ $('alarms').innerHTML=al.map(a=>'<div class="alarm">'+a+'</div>').join('');
+ let socSim=parseFloat($('soc').value),rows=[],totPv=0,totImp=0,totExp=0,totCost=0,pvA=[],loadA=[],gridA=[],socA=[];
+ for(let hh=0;hh<24;hh++){let rr=calc(hh,socSim); socSim=rr.soc; rows.push(rr); totPv+=rr.pv; totImp+=rr.imp; totExp+=rr.exp; totCost+=rr.cost; pvA.push(rr.pv); loadA.push(rr.load); gridA.push(rr.imp); socA.push(rr.soc);}
+ chart($('chart1'),[pvA,loadA,gridA],['#16a34a','#f59e0b','#2563eb'],6); chart($('chart2'),[socA],['#059669'],100);
+ $('logBody').innerHTML=rows.map(rr=>'<tr><td>'+String(rr.h).padStart(2,'0')+':00</td><td>'+rr.irr.toFixed(0)+'</td><td>'+rr.pv.toFixed(2)+'</td><td>'+rr.load.toFixed(2)+'</td><td>'+(rr.charge>0?'+'+rr.charge.toFixed(2):'-'+rr.dis.toFixed(2))+'</td><td>'+(rr.imp>0?'Imp '+rr.imp.toFixed(2):'Exp '+rr.exp.toFixed(2))+'</td><td>'+rr.soc.toFixed(1)+'%</td><td>'+rr.status+'</td><td>'+rr.cost.toFixed(0)+'</td></tr>').join('');
+ let selfC=totPv>0?Math.min(100,(totPv-totExp)/totPv*100):0;
+ $('analysis').innerText='Total PV Today: '+totPv.toFixed(1)+' kWh • Total Import: '+totImp.toFixed(1)+' kWh • Total Export: '+totExp.toFixed(1)+' kWh • Self-Consumption: '+selfC.toFixed(1)+'% • CO₂ Avoided: '+(totPv*.85).toFixed(1)+' kg';
+ let without=rows.reduce((s,rr)=>s+rr.load*parseFloat($('price').value),0);
+ $('withoutEms').innerText='Rp '+without.toFixed(0)+' (grid only)'; $('withEms').innerText='Rp '+Math.max(0,totCost).toFixed(0)+' — Saving '+Math.max(0,(1-Math.max(0,totCost)/without)*100).toFixed(1)+'%';
+ logData=rows; $('latency').innerText=(35+Math.floor(Math.random()*20))+' ms';
+}
+['hour','irr','load','soc','temp','price','cap','weather','mode','prio','nonprio','gridOn','alarmOn'].forEach(id=>$(id).addEventListener('input',update));
+$('playBtn').addEventListener('click',()=>{if(playing){clearInterval(timer);playing=false;$('playBtn').innerText='▶ Play Real-time • 1 sec = 1 hour';return;} playing=true;$('playBtn').innerText='⏸ Pause'; timer=setInterval(()=>{let h=parseInt($('hour').value);$('hour').value=(h+1)%24;update();},1000);});
+$('sim24Btn').addEventListener('click',()=>{alert('24-Hour Simulation Completed! Check the charts, log table, and analysis below.');});
+$('resetBtn').addEventListener('click',()=>{$('hour').value=12;$('irr').value=800;$('load').value=2.5;$('soc').value=55;$('temp').value=38;update();});
+$('csvBtn').addEventListener('click',()=>{let csv='Hour,Irradiance,PV,Load,Battery,Grid,SOC,Status,Cost\n'+logData.map(r=>r.h+','+r.irr.toFixed(0)+','+r.pv.toFixed(2)+','+r.load.toFixed(2)+','+(r.charge-r.dis).toFixed(2)+','+(r.imp-r.exp).toFixed(2)+','+r.soc.toFixed(1)+','+r.status+','+r.cost.toFixed(0)).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='smart-pv-log-rahmat-248160001.csv';a.click();});
+update();
+</script></body></html>
